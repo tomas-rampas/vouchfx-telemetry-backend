@@ -10,3 +10,13 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # The init and analyze steps of the CodeQL workflow must move together.
+    # The analyze step refuses a configuration written by a different init
+    # version ("Loaded a configuration file for version '4.39.7', but running
+    # version '4.39.1'. All steps in a workflow that use github/codeql-action
+    # must use the same version"). Ungrouped, each bump arrives as its own pull
+    # request and each one fails all three CodeQL jobs.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
