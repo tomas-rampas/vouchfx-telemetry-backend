@@ -288,6 +288,7 @@ jobs:
   e2e:
     uses: tomas-rampas/vouchfx/.github/workflows/vouchfx-run.yml@<commit-sha>
     with:
+      vouchfx-ref: <engine-tag-or-sha>  # engine release tag or full commit SHA; required from another repository
       scenario-path: ./tests/e2e
       telemetry-endpoint: ${{ vars.VOUCHFX_TELEMETRY_ENDPOINT }}
       telemetry-install-id: ${{ vars.VOUCHFX_TELEMETRY_INSTALL_ID }}
